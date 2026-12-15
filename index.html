@@ -348,7 +348,7 @@ footer .flock b{font:700 1.15rem/1 var(--display);color:var(--white)}
     <div class="wrap">
       <div class="section-head">
         <h2>Roadmap</h2>
-        <p>SwapSha ships in phases, each with its own exit tests. Mainnet testing (Phase 5) started early, on December 8, 2026, with the developer as the only user, while Phase 3 is finished. On mainnet the code turns every new swap down unless the operator switches swaps on, and then takes only chain swaps of at most 200,000 sats.</p>
+        <p>SwapSha ships in phases, each with its own exit tests. Mainnet testing (Phase 5) started early, on December 8, 2026, with the developer as the only user, while Phase 3 is finished. On mainnet the code turns every new swap down unless the operator switches swaps on, and then takes only chain swaps, within limits the operator sets.</p>
       </div>
       <ol class="phases">
         <li class="phase done">
@@ -361,7 +361,7 @@ footer .flock b{font:700 1.15rem/1 var(--display);color:var(--white)}
             <li>Every signature SwapSha makes on Bitcoin uses <code>SIGHASH_UNIFIED</code> (<code>0x21</code>), so the <span class="nw">SHA-256</span> chain rejects it</li>
             <li>Replay checks on your funding coins and on the provider's own coins, at startup and again before every lockup. Coins that could exist on both chains, such as coins older than block 961,640, are refused.</li>
           </ul>
-          <p>Coins from before the fork can still be swapped after they are split, by spending them on each chain separately. A guided split step is planned for the StartOS package and Crossbill.</p>
+          <p>Coins from before the fork can still be swapped after they are split, by spending them on each chain separately. A guided split step is planned for the StartOS package.</p>
         </li>
         <li class="phase done">
           <div class="phase-head"><h3><span class="num">2</span>Lightning swaps</h3><span class="tag">Exit tests passed</span></div>
@@ -379,31 +379,31 @@ footer .flock b{font:700 1.15rem/1 var(--display);color:var(--white)}
         </li>
         <li class="phase now">
           <div class="phase-head"><h3><span class="num">3</span>StartOS package</h3><span class="tag">In progress</span></div>
-          <p>SwapSha as a service for Start9 servers, running against your own nodes, with an operator dashboard and backups. The package now serves the swap page as well, and the first mainnet swaps went through it (see Phase 5).</p>
+          <p>SwapSha as a service for Start9 servers, running against your own nodes, with an operator dashboard and backups. The package serves the swap page as well, and mainnet swaps now run through it (see Phase 5).</p>
           <ul>
             <li>Runs on a Start9 server against real mainnet nodes: it confirms each node's chain and checks the provider's coins for replay at startup and before every lockup</li>
-            <li>The swap page, served by the package on the operator's network and over Tor, with the package's own API at the same address</li>
-            <li>Chain swaps in both directions through the package on testnet4, with real blocks. The Bitcoin-side signatures carry <code>SIGHASH_UNIFIED</code> (<code>0x21</code>), and the <span class="nw">SHA-256</span> lockups are invalid on Bitcoin.</li>
-            <li>Lightning swaps in both directions through the package on testnet4, including invoice expiry, a refund when a swap is never claimed, and refusal of invoices from the <span class="nw">SHA-256</span> network</li>
-            <li>Refunds after a timeout, including the provider's own lockups on both chains</li>
-            <li>Recovery: a StartOS restore brought back two swaps that were still open, and both finished. The operator can refund SwapSha's lockups from the seed while it is stopped, and the <span class="nw">SHA-256</span> wallet can be rebuilt from the seed on a pruned node (tested on regtest).</li>
+            <li>Chain and Lightning swaps in both directions through the package on testnet4, with refunds after a timeout and recovery from a restore</li>
+            <li>The swap page, served by the package on the operator's network and over Tor. Before it shows a payment address it checks the swap's contract, amounts and time limits itself, and it reads both chains from your own nodes.</li>
+            <li>A rescue file for every swap, saved before you pay, and an offline rescue page built to refund or claim a swap without SwapSha. The page is so far tested in code only.</li>
           </ul>
-          <p>Still to come in this phase: an install and update check, publishing the package to a StartOS registry, and the swap page's own checks. Before you pay, the page will check the contract, the payment hash, the timeouts and the amounts itself, read the chains from your own nodes, and let you claim or refund without SwapSha.</p>
+          <p>Still to come in this phase: the rescue form inside the swap page, a guided split step for coins from before the fork, and an install and update check.</p>
         </li>
         <li class="phase">
-          <div class="phase-head"><h3><span class="num">4</span>Swaps in Crossbill</h3><span class="tag">Planned</span></div>
-          <p>A Swaps tab in the <a href="https://crossbillwallet.com/">Crossbill</a> iPhone wallet. The app checks the contracts itself and can refund even when the provider is offline.</p>
+          <div class="phase-head"><h3><span class="num">4</span>Swaps in Crossbill</h3><span class="tag">Dropped</span></div>
+          <p>The <a href="https://crossbillwallet.com/">Crossbill</a> iPhone wallet already offers swaps from its Market tab, so SwapSha will not build a Swaps tab. A Crossbill user can still swap by paying a SwapSha swap's address from the wallet.</p>
         </li>
         <li class="phase now">
           <div class="phase-head"><h3><span class="num">5</span>Mainnet, small and slow</h3><span class="tag">Testing started</span></div>
-          <p>Real swaps with low limits on a self-hosted node. Limits rise only after an independent review of the contract and signing code.</p>
-          <p>Testing started early, on December 8, 2026, on the developer's own Start9 server. The developer is the only user, both sides of every swap are their own coins, and only chain swaps of at most 200,000 sats are taken. So far:</p>
+          <p>Real swaps on a self-hosted node. An independent review of the contract and signing code is still to come.</p>
+          <p>Testing started early, on December 8, 2026, on the developer's own Start9 server. The developer is the only user, and both sides of every swap are their own coins. On December 12 the developer raised the limit on their own node to test swaps of about 1,500,000 sats. So far:</p>
           <ul>
-            <li>A refund through the swap page: a lockup paid with the wrong amount was turned down by the provider and refunded with its help</li>
-            <li>The first mainnet swap, <span class="nw">SHA-256</span> coins to BTC, through the swap page served by the package</li>
-            <li>Before the provider locked its side, the replay check proved the funding coins exist on the <span class="nw">SHA-256</span> chain only</li>
+            <li>Chain swaps in both directions have completed on mainnet through the swap page served by the package, at several sizes</li>
+            <li>The rate follows the market price from <a href="https://xbt.live/">xbt.live</a>, and a swap at that rate has completed</li>
+            <li>A lockup paid with the wrong amount was refunded through the page, and a swap cut off by a server restart was refused so the user could refund at once</li>
+            <li>The replay check proves the funding coins exist on the <span class="nw">SHA-256</span> chain only before the provider locks its side, and it no longer holds up other swaps. Coins with a very long shared history, such as some paid from an exchange, are refused as too long to check.</li>
+            <li>SwapSha claims your lockup at the fee recent blocks are taking and watches the claim until it confirms, so that it can confirm before your refund window opens</li>
           </ul>
-          <p>Still to come in this phase: BTC to <span class="nw">SHA-256</span> coins, a refund made without the provider, and two fixes the first swap showed are needed before anyone else uses SwapSha: replay checks that never hold up other swaps, and a provider that raises its fee when a claim is slow to confirm.</p>
+          <p>Still to come in this phase: a mainnet test of refunding without the provider, monitoring and written incident steps, the independent review, and 30 days of swaps with no loss and no stuck funds.</p>
         </li>
         <li class="phase">
           <div class="phase-head"><h3><span class="num">6</span>Public web app</h3><span class="tag">After Phase 5</span></div>
