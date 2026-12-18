@@ -195,7 +195,7 @@ section{padding-block:clamp(3.5rem,8vw,5.5rem)}
 
 /* Source */
 .source{background:var(--white);border-top:1px solid var(--line)}
-.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:.5rem}
+.repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.5rem}
 .repo{display:block;text-decoration:none;border:1px solid var(--line);border-radius:.75rem;padding:1.25rem;background:var(--page)}
 .repo:hover{border-color:var(--ink)}
 .repo b{font:700 1.0625rem/1.2 var(--display);display:block}
@@ -417,7 +417,7 @@ footer .flock b{font:700 1.15rem/1 var(--display);color:var(--white)}
     <div class="wrap">
       <div class="section-head">
         <h2>Read the source</h2>
-        <p>Three repositories, all public at <a href="https://github.com/SwapSha-com">github.com/SwapSha-com</a>. Issues and pull requests are welcome.</p>
+        <p>Four repositories, all public at <a href="https://github.com/SwapSha-com">github.com/SwapSha-com</a>. Issues and pull requests are welcome.</p>
       </div>
       <div class="repos">
         <a class="repo" href="https://github.com/SwapSha-com/swapsha-backend">
@@ -432,8 +432,13 @@ footer .flock b{font:700 1.15rem/1 var(--display);color:var(--white)}
         </a>
         <a class="repo" href="https://github.com/SwapSha-com/swapsha-web-app">
           <b>swapsha-web-app</b>
-          <span>The swap page, served by the StartOS package. Not public.</span>
+          <span>The swap page, served by the StartOS package, and the offline rescue page.</span>
           <small>Fork of boltz-web-app. AGPL-3.0.</small>
+        </a>
+        <a class="repo" href="https://github.com/SwapSha-com/swapsha-startos">
+          <b>swapsha-startos</b>
+          <span>The StartOS package: the engine, the swap page and the operator's dashboard on your own server.</span>
+          <small>AGPL-3.0.</small>
         </a>
       </div>
     </div>
